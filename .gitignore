@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# NEXUS FORGE security exclusions
+.env.*
+!.env.example
+.ssh/
+id_ed25519*
+id_rsa*
+ssh_host_*_key
+*.pem
+*.key
+*.ppk
+*.pfx
+*.p12
+secrets/
+credentials/
+*.retry
+.vault_pass*
+backup/
+backups/
+logs/
+*.bak
+*.tar.gz
+*.vmdk
+*.vmem
+*.vmss
+*.vmsn
+*.nvram
+*.tfstate*
