@@ -4,6 +4,8 @@
 >
 > Status: SEC-06 through step 08 finalized; hardening configuration applied on all seven nodes. Some runtime denial tests in step 09 remain pending. This is not a final security acceptance or release.
 
+**정정/후속 기록 (Correction and follow-up):** 17:16 KST 독립 신규 SSH 연결을 확보한 후 X11 및 Remote 거부를 실증했다. 16:41의 접속은 16:16에 생성된 기존 세션이었다. 아래는 당일 선행 시점의 기록이며 최신 상태는 [외부 통신 파일럿 체크포인트](deployment-2026-12-30-proxy-pilot.md)를 참조한다. (The 16:41 session was pre-existing; a fresh session at 17:16 demonstrated X11/remote rejection. The later checkpoint supersedes this earlier snapshot.)
+
 이전 기록 (Previous checkpoint): [2026-12-29](deployment-2026-12-29-security-checkpoint.md).
 
 ## 1. 작업 목적 및 필요성 (Purpose and Necessity)
@@ -16,7 +18,7 @@
 
 - Windows 호스트에서 AC 전원 절전 정책 유지 여부와 시간 서비스 상태를 점검했다. (Checked persistent AC sleep settings and host time service.)
 - 중앙 관리 서버에서 Ansible을 사용해 Linux 전체 7대를 조회하고, 원격 노드의 보안 설정을 재검증했다. (Used Ansible from the controller to inspect seven Linux nodes and revalidate remote-node policies.)
-- 중앙 관리 서버에서는 기존 백업과 후보 설정 검증, 복구 스크립트 생성, systemd 실행 환경에서의 복구 사전 검사, 시간 제한 롤백 등록, 설정 교체 및 SSH reload, 독립 신규 접속 시험, 롤백 해제 순으로 작업했다. (Validated the existing backup and candidate, prepared and preflighted rollback under systemd, armed a timed rollback, installed and reloaded the configuration, tested fresh access, and disarmed rollback.)
+- 중앙 관리 서버에서는 기존 백업과 후보 설정 검증, 복구 스크립트 생성, systemd 실행 환경에서의 복구 사전 검사, 시간 제한 롤백 등록, 설정 교체 및 SSH reload, 독립 관리 접속 시험, 롤백 해제 순으로 작업했다. (Validated the existing backup and candidate, prepared and preflighted rollback under systemd, armed a timed rollback, installed and reloaded the configuration, tested management access, and disarmed rollback.)
 - 인증키, SSH 인증 방식, 서비스 포트 및 기존 파일 메타데이터를 유지했다. (Preserved keys, authentication method, service port and existing configuration file metadata.)
 
 ## 3. Windows 전원 및 NTP (Windows AC Power and NTP)
@@ -48,7 +50,7 @@ Windows NTP 원본 설정은 변경 전 백업과 체크섬으로 검증했다. 
 | VMware 주기적 시간 동기화 (VMware periodic time sync) | Disabled on all seven |
 | 16:27 원격 노드 SSH 재검증 (Remote-node SSH recheck) | 6/6 syntax and effective forwarding/GSSAPI policy checks passed; no active rollback units |
 
-Chrony 수치는 추정값이며 절대 시간 정확도를 독립적으로 보증하지 않는다. 중앙 서버가 Ansible 로컬 연결 방식인 경우 그 서버의 pong은 SSH 인증 시험이 아니므로 별도의 Windows 신규 SSH 접속으로 검증했다. (Chrony values are estimates, not independent guarantees of absolute clock accuracy. The controller's local Ansible pong, where applicable, is not an SSH authentication test; fresh Windows SSH access was verified separately.)
+Chrony 수치는 추정값이며 절대 시간 정확도를 독립적으로 보증하지 않는다. 중앙 서버가 Ansible 로컬 연결 방식인 경우 그 서버의 pong은 SSH 인증 시험이 아니다. 별도 Windows 신규 SSH 접속은 후속 체크포인트에서 검증했다. (Chrony values are estimates, not independent guarantees of absolute clock accuracy. The controller's local Ansible pong, where applicable, is not an SSH authentication test; fresh Windows SSH access was verified at the later checkpoint.)
 
 12월 29일 Worker 및 Security 실제 포워딩 시험 기록은 이전 체크포인트를 참조한다. 오늘은 중복 재적용 없이 재부팅 후 설정 유지 여부를 확인했다. (See the previous checkpoint for runtime forwarding tests on workers and the security node. Today's recheck verified retained settings without needless reapplication.)
 
@@ -61,7 +63,7 @@ Chrony 수치는 추정값이며 절대 시간 정확도를 독립적으로 보�
 | 08-03 자동 복구 준비 (Rollback preparation) | Root-only script, checksum manifest, syntax and check-only validation passed |
 | 08-04 타이머 등록 (Rollback timer) | 60-minute transient timer armed after systemd-context check-only preflight; 16:39 KST |
 | 08-05 설정 적용 (Configuration application) | Candidate installed, SSH reload succeeded, main process unchanged, original ownership/mode and SELinux context preserved |
-| 08-06 신규 관리 접속 시험 (New management access test) | 16:41 KST independent SSH access, controller sudo and Ansible connectivity and sudo on all six remote nodes passed |
+| 08-06 관리 접속 시험 (Management access test) | 16:41 KST management session, controller sudo and Ansible connectivity and sudo on all six remote nodes passed; later corrected: the management connection was pre-existing, not fresh |
 | 08-07 타이머 해제 (Disarm) | 16:55:12 KST, timer and service inactive/not found; hardened configuration retained, SSH active, main process unchanged, SELinux Enforcing |
 
 포워딩 및 GSSAPI 관련 강화 정책은 모든 서버의 유효 설정에서 확인했다. 중앙 서버의 실제 TCP 및 Agent 포워딩 거부 시험은 필요한 인증된 시험 세션을 확보하지 못해 수행하지 않았다. 인증 실패나 시험용 수신 포트가 비어 있는 현상을 포워딩 거부 성공으로 계산하지 않는다. 기존 인증 정책은 시험을 위해 완화하지 않았다. 관리 연결과 설정 검증 성공을 근거로 자동 복구 타이머를 해제했으며, 차단 시험은 별도로 보류했다. (All nodes passed effective forwarding/GSSAPI policy checks. Controller runtime TCP and agent denial tests were not executed because an authenticated test session was unavailable. Authentication rejection or an unused listening port is not proof of forwarding denial. The authentication policy was not weakened. The rollback timer was disarmed based on successful management and configuration checks, with runtime denial testing explicitly deferred.)
