@@ -1,4 +1,22 @@
-# 구축 진행 현황 (Deployment Progress) — 2026-12-14
+# 구축 진행 현황 (Deployment Progress)
+
+## 최신 체크포인트 (Latest Checkpoint) — 2026-12-30
+
+| 항목 (Workstream) | 상태 (Status) |
+|---|---|
+| 7대 가동 및 원격 관리 (Seven nodes running/managed) | 확인 완료 (Verified) |
+| SSH 포워딩 강화 설정 (SSH forwarding hardening configuration) | 7/7 적용 및 확정 (Applied and finalized) |
+| Linux NTP (Linux time synchronization) | 7/7 동기화 확인 (Observed synchronized) |
+| Windows NTP (Windows time synchronization) | 최초 후속 자동 동기화 확인; 장기 안정성 및 오차 목표 관찰 중 (First automatic update observed; monitoring stability and offset) |
+| SEC-06 | 8/10 (80%); 09 최종 검증/10 최종 결과 등록 미완료 (Final verification and final record pending) |
+| 현행 보안 로드맵 (Current security roadmap) | 5/14 (35.7%) |
+| 실제 Master 포워딩 거부 시험 (Controller runtime forwarding denial) | 별도 인증된 시험 필요 (Pending authenticated test) |
+| 외부 통신 제어 및 우회 방지 (Egress controls and bypass prevention) | 미완료 (Pending) |
+
+자세한 검증 범위, 한계 및 재개 순서는 [2026-12-30 보안 체크포인트 (Security Checkpoint)](docs/deployment-2026-12-30-security-checkpoint.md)를 참조한다. 기존 단계 지표와 현행 지표는 서로 다른 범위이므로 합산하지 않는다. (See the latest checkpoint for evidence, caveats and next steps. Historical and current progress counters cover different scopes and must not be combined.)
+
+## 이전 구축 기준 (Historical Deployment Baseline) — 2026-12-14
+
 
 보안 단계 (Security Stages): 19/21 (90.5%). 단계 20 (Stage 20): 4/10 (40%). 단계 수 기준이며 실제 작업량 비율은 아님 (Stage-count metrics, not effort estimates).
 
