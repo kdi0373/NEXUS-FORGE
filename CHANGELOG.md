@@ -1,5 +1,17 @@
 # 변경 이력 (Changelog)
 
+## 2026-12-30 — 보안 체크포인트 (Security Checkpoint)
+- AC 자동 절전 차단이 재부팅 후 유지됨을 확인하고, Windows 기본/예비 NTP 서버를 변경하여 수동 및 최초 후속 자동 동기화 성공을 확인했다. 장기 안정성 및 측정 오차 목표는 관찰 중이다. (Verified persistent AC sleep mitigation, changed primary/fallback Windows NTP sources, and observed manual and first subsequent automatic sync; long-term stability and offset target remain under observation.)
+- 7대 기동, Ansible 연결 및 Linux 시간 동기화 정상 확인; 기존 원격 노드 6대의 재부팅 후 SSH 보안 정책 유지 재검증. (Verified all seven running, Ansible connectivity and Linux time synchronization; rechecked effective SSH policies on six previously hardened remote nodes after reboot.)
+- Master 후보 설정 및 자동 복구 사전 검사, timed rollback, SSH reload, 신규 관리 접속 및 원격 sudo 검증 후 타이머 해제. 전체 7대의 설정 적용 확인. (Validated controller candidate and rollback preflight, armed timed rollback, reloaded SSH, verified fresh access and remote sudo, then disarmed; all seven configurations confirmed.)
+- Master 실제 포워딩 차단 시험은 미검증으로 기록; SEC-06 8/10, 최종 승인 및 외부 통신 통제 미완료. (Controller runtime forwarding denial remains unverified; SEC-06 8/10, final acceptance and egress controls pending.)
+- [상세 작업 기록 (Detailed checkpoint)](docs/deployment-2026-12-30-security-checkpoint.md)
+
+## 2026-12-29
+- Worker 5대와 Security 서버의 SSH 포워딩 강화 및 개별 시험 완료; Master 적용 보류. (Hardened and individually tested five workers and security node; controller deferred.)
+- 호스트 절전과 시간 점프, 지연 롤백을 조사하고 Worker 복구 및 재적용 확인. AC 절전 설정 변경 및 Windows NTP 백업을 수행했다. (Investigated host sleep, clock jumps and delayed rollback; verified worker recovery/reapplication; changed AC sleep settings and backed up Windows NTP.)
+- [상세 작업 기록 (Detailed checkpoint)](docs/deployment-2026-12-29-security-checkpoint.md)
+
 ## 2026-12-14
 - SSH Agent 단일 systemd 사용자 서비스 및 재부팅 후 키 등록 검증 (Verified single systemd user agent and post-reboot key loading).
 - 전체 6대 SSH 공개키 전용 인증 검증 완료 (Verified public-key-only SSH authentication on all six servers).
