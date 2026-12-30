@@ -8,9 +8,10 @@
 
 - 계획 버전 (Planned Version): `v0.4.0-dev` — 태그 미생성 (Not tagged)
 - 기반 기술 (Technology Stack): VMware Workstation 17.6, Rocky Linux 10.3, Ansible
-- 현재 환경 (Current Environment): 마스터 1대, 워커 5대 구축 중 (1 master and 5 workers under deployment)
-- 목표 환경 (Target Environment): 전용 보안 서버 추가, 총 7대 (7 servers including a dedicated security server)
-- 보안 진행률 (Security Progress): 19/21 (90.5%); 외부 통신 보안 (Outbound Security): 4/10 (40%)
+- 현재 환경 (Current Environment): 마스터 1대, 워커 5대, 전용 보안 서버 1대 기동 확인 (1 master, 5 workers and 1 dedicated security node observed running)
+- 보안 구성 (Security Configuration): 7/7대 SSH 포워딩 강화 설정 적용 및 확인; 중앙 서버 실제 차단 시험 일부 보류 (7/7 nodes hardened; controller runtime denial testing partly pending)
+- 현행 보안 진행률 (Current Security Progress): 5/14 (35.7%); SEC-06 8/10 (80%); 외부 통신 제어 미완료 (Egress controls pending)
+- 이전 구축 기준 (Historical Deployment Baseline, 2026-12-14): 19/21 (90.5%); 단계 20 (Stage 20) 4/10 (40%)
 
 ## 문서 (Documentation)
 
@@ -21,5 +22,7 @@
 - [보안 정책 (Security Policy)](SECURITY.md)
 - [인프라 관리 (Infrastructure)](infrastructure/README.md)
 - [구축 매뉴얼 (Deployment Guide)](docs/README.md)
+- [최신 보안 체크포인트 (Latest Security Checkpoint) — 2026-12-30](docs/deployment-2026-12-30-security-checkpoint.md)
+- [이전 보안 체크포인트 (Previous Security Checkpoint) — 2026-12-29](docs/deployment-2026-12-29-security-checkpoint.md)
 
-2026-12-14까지 공유된 작업 결과 기준이며 실제 서버 소스는 아직 동기화하지 않았다. (Based on reported results through 2026-12-14; actual server source files have not been synchronized.)
+2026-12-30까지 공유된 작업 결과 기준이며 실제 서버 소스는 아직 동기화하지 않았다. 단계 진행률은 작업량 또는 보안 수준의 보증이 아니며 최종 SEC-06 승인은 보류 중이다. (Based on reported results through 2026-12-30; actual server source files have not been synchronized. Stage counts do not measure effort or security assurance; final SEC-06 acceptance remains pending.)
