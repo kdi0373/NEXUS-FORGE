@@ -1,5 +1,14 @@
 # 보안 정책 (Security Policy)
 
+## 2026-12-31 — 현재 상태 (Current status)
+
+Worker 5대 NAT 링크 해제, 내부망 SSH 이관, 내부 DNS/NTP 및 프록시 시험 완료. SELinux Enforcing 유지. (Five NAT links down, internal management and shared services verified with SELinux enforcing.)
+
+[2026-12-31 · 분산 처리 및 AI 자동 수정 (Distributed processing and AI repair)](docs/deployment-2026-12-31-ai-repair.md)
+
+## 이전 구성 기록 (Historical configuration, 2026-12-30)
+
+
 ## 적용 설정 — 전체 7대 (Applied Configuration — Seven Nodes)
 - SELinux 강제 모드 (Enforcing), firewalld 활성화 (Enabled).
 - SSH TCP 22222, root 직접 로그인 및 비밀번호/키보드 대화형 인증 차단, 공개키 필수 (Root login, password and keyboard-interactive authentication disabled; public key required).

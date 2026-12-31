@@ -1,6 +1,13 @@
 # 시스템 아키텍처 (System Architecture)
 
-## 현재 환경 — 2026-12-30 (Current Environment)
+## 2026-12-31 — 현재 상태 (Current status)
+
+Master (LangGraph + Codex) → Valkey TLS → Celery Worker × 5. 코드 시험은 Master에서 Ansible로 QA에 전달했다. (Separate Ansible path for remote code tests.)
+
+[2026-12-31 · 분산 처리 및 AI 자동 수정 (Distributed processing and AI repair)](docs/deployment-2026-12-31-ai-repair.md)
+
+
+## 이전 환경 — 2026-12-30 (Historical environment)
 - VMware Workstation, Rocky Linux 10.3, Master 1대·Worker 5대(FE/BE/DB/QA/OPS)·Security 1대.
 - 기존 외부망 VMnet8 NAT: 관리 및 인터넷 경로를 현재 유지한다. (Existing management and internet paths remain.)
 - 신규 내부망 VMnet2 Host-only: DHCP 꺼짐, Windows 가상 어댑터 연결. Security와 Worker01에 두 번째 NIC와 고정 IPv4 연결 프로필이 적용됐다. Master 내부 카드 미인식, 나머지 Worker 이관 전. (Internal network configured on Security and Worker01; controller and remaining workers pending.)
@@ -18,7 +25,7 @@ flowchart TD
  H["Windows 관리 호스트"] --- LAN
 ```
 
-## 목표 환경 — 부분 구축, 강제 제어 미완료 (Target Environment — Partly Deployed)
+## 당시 목표 환경 — 부분 구축, 강제 제어 미완료 (Target Environment — Partly Deployed)
 
 ```mermaid
 flowchart TD

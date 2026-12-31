@@ -1,6 +1,13 @@
 # 구축 진행 현황 (Deployment Progress)
 
-## 최신 체크포인트 (Latest Checkpoint) — 2026-12-30
+## 2026-12-31 — 현재 상태 (Current status)
+
+[2026-12-31 · 분산 처리 및 AI 자동 수정 (Distributed processing and AI repair)](docs/deployment-2026-12-31-ai-repair.md)
+
+개발 계획 14/16단계(87.5%) 시연 완료. Worker 5대 분산 처리와 Codex 자동 수정 후 원격 QA 6/6 통과. 다음 작업은 15-1 RAG 지식 저장소 및 문서 디렉터리 설계 (Design the knowledge store and document layout). (Five workers verified. One repair passed all six remote cases.)
+
+
+## 이전 체크포인트 (Previous checkpoint) — 2026-12-30
 
 | 항목 (Workstream) | 상태 (Status) |
 |---|---|

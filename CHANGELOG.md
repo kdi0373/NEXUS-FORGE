@@ -1,5 +1,12 @@
 # 변경 이력 (Changelog)
 
+## 2026-12-31 — AI 자동 수정 (AI repair)
+
+[2026-12-31 · 분산 처리 및 AI 자동 수정 (Distributed processing and AI repair)](docs/deployment-2026-12-31-ai-repair.md)
+
+개발 계획 14/16단계(87.5%) 시연 완료. Worker 5대 분산 처리와 Codex 자동 수정 후 원격 QA 6/6 통과. 다음 작업은 15-1 RAG 지식 저장소 및 문서 디렉터리 설계 (Design the knowledge store and document layout). (Five workers verified. One repair passed all six remote cases.)
+
+
 ## 2026-12-30 — 외부 통신 파일럿 (Egress Pilot)
 - 기존 SSH 세션과 신규 연결의 정책 차이를 실증하고 Master X11/Remote 거부를 신규 인증 세션에서 검증했다. 16:41 접속은 신규 연결이 아니었음을 정정한다. 그 외 개별 런타임 시험은 미완료다. (Verified fresh-session X11/remote denial; corrected the earlier fresh-session classification.)
 - Security에 Squid 6.10 설치, 기본 거부 ACL 및 HTTPS GitHub 허용/미허가 도메인 차단 로컬 시험 성공. (Installed and tested Squid with default-deny policy.)
